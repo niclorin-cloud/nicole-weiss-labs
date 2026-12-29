@@ -11,6 +11,11 @@ The system is designed to help a content operator capture ideas, triage them,
 develop useful work, learn from published content, and automate repetitive
 operations only after the workflows are reliable.
 
-The first public release is not yet published. No private content, raw exports,
+## What is published
+
+- [`prd-skill/`](./prd-skill/): write PRDs that catch what usually gets missed
+- [`apptweak-aso-metadata-skill-builder/`](./apptweak-aso-metadata-skill-builder/): build your own ASO metadata review skill
+
+No private content, raw exports,
 analytics, research, client information, credentials, or live secrets belong in
 this repository.

@@ -1,0 +1,19 @@
+{
+  "name": "nicole-weiss-labs",
+  "description": "Skills by Nicole Weiss",
+  "owner": {
+    "name": "Nicole Weiss"
+  },
+  "plugins": [
+    {
+      "name": "prd-skill",
+      "source": "./prd-skill",
+      "description": "Context-first PRD workflow that maps every surface a change touches, learns from earlier builds, interrogates failure cases and collisions, and outputs a fixed template with estimate, risk table and sign-off."
+    },
+    {
+      "name": "apptweak-aso-metadata-skill-builder",
+      "source": "./apptweak-aso-metadata-skill-builder",
+      "description": "Interview-driven builder that generates your own app-specific ASO metadata review skill (App Store and Google Play) on the AppTweak MCP, with a philosophy section and rules that keep learning."
+    }
+  ]
+}

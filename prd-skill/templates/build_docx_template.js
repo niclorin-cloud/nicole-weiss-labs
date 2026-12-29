@@ -25,7 +25,7 @@ function heading2(text) {
 function checkboxItem(sizeSuffix) {
   const children = [new TextRun({ text: "" })];
   if (sizeSuffix) {
-    children.push(new TextRun({ text: "  —  Size: ", italics: true, color: "808080" }));
+    children.push(new TextRun({ text: "  -  Size: ", italics: true, color: "808080" }));
     children.push(new TextRun({ text: "S   M   L   XL", italics: true, color: "808080" }));
   }
   return new Paragraph({
@@ -51,6 +51,23 @@ function blankLine(label) {
     children: [
       new TextRun({ text: label + ": ", bold: true }),
       new TextRun({ text: "_______________________________________________" }),
+    ],
+  });
+}
+
+function blankTable(headerCells, widths) {
+  const cell = (text, i, header) => new TableCell({
+    width: { size: widths[i], type: WidthType.DXA },
+    shading: header ? { type: ShadingType.CLEAR, color: "auto", fill: "2F3B52" } : undefined,
+    margins: { top: 100, bottom: 100, left: 120, right: 120 },
+    children: [new Paragraph({ children: [new TextRun({ text, bold: header, color: header ? "FFFFFF" : "000000" })] })],
+  });
+  return new Table({
+    width: { size: 9360, type: WidthType.DXA },
+    columnWidths: widths,
+    rows: [
+      new TableRow({ tableHeader: true, children: headerCells.map((t, i) => cell(t, i, true)) }),
+      ...[0, 1, 2].map(() => new TableRow({ children: widths.map((_, i) => cell("", i, false)) })),
     ],
   });
 }
@@ -139,26 +156,41 @@ const doc = new Document({
         italicNote("Replace the title above, then fill in each section below. Delete italic instructions as you go."),
 
         heading1("Objective"),
-        italicNote("What are we building, and why — one or two lines."),
+        italicNote("What are we building, and why: one or two lines."),
 
         heading1("Goal"),
         italicNote("What outcome does this create, and how does it tie back to the broader roadmap/vision?"),
 
         heading1("Features"),
-        italicNote("What's being built, in plain language — not a task list, a description of the capability."),
+        italicNote("What's being built, in plain language: not a task list, a description of the capability."),
         checkboxItem(true), checkboxItem(true), checkboxItem(true),
 
         heading1("Time Estimate"),
-        labelLine("Status", "Draft — pending developer confirmation"),
-        italicNote("Update to “Confirmed by [name], [date]” once a developer has reviewed the sizes above — that's what makes this something the team can be held accountable to later, not just a guess."),
+        labelLine("Status", "Draft (pending developer confirmation)"),
+        italicNote("Update to “Confirmed by [name], [date]” once a developer has reviewed the sizes above: that's what makes this something the team can be held accountable to later, not just a guess."),
         labelLine("Legend", "S = 1-2 days   ·   M = 3-5 days   ·   L = 1-2 weeks   ·   XL = 2+ weeks (consider splitting into smaller features)"),
+        labelLine("Basis", "No comparable builds yet, or the builds this is sized against (estimated vs actual)"),
         labelLine("Total estimate", "", { after: 240 }),
+
+        heading1("New Communications"),
+        italicNote("For every new state (blocked, cancelled, expired, renewed, failed): does a human need to know, and who sends it?"),
+        blankTable(["New state", "Human told?", "Recipient", "Sender", "Why"], [2200, 1300, 1900, 1700, 2260]),
+
+        heading1("Cross-Surface Impact"),
+        italicNote("One row per surface on your project's surface map."),
+        blankTable(["Surface", "Changes / Unchanged because / Unknown", "What changes", "Owner"], [2200, 2900, 2860, 1400]),
+
+        heading1("Lifecycle and Collisions"),
+        italicNote("Higher-risk work only: what each actor sees at each moment, and what every other flow does to the same object."),
 
         heading1("Dependencies"),
         italicNote("What has to be true, decided, or already built before this can start? Include open questions, not just confirmed facts."),
 
+        labelLine("Release shape", ""),
+        labelLine("Open questions and deferrals", ""),
+
         heading1("Documentation"),
-        italicNote("What needs to be written or updated — public setup docs, internal architecture notes, any standing “how this system works” doc your team maintains?"),
+        italicNote("Internal docs, decisions and tickets to link or update. Public pages go under Cross-Surface Impact."),
 
         heading1("Release Criteria"),
 
@@ -167,7 +199,7 @@ const doc = new Document({
         checkboxItem(), checkboxItem(),
 
         heading2("Non-Happy-Path / Risks"),
-        italicNote("Every state a user could actually hit — error screens, timeouts, partial failures, wrong-account/wrong-mode cases — not just the happy path. Don't leave this table empty."),
+        italicNote("Every state a user could actually hit (error screens, timeouts, partial failures, wrong-account/wrong-mode cases) not just the happy path. Don't leave this table empty."),
         riskTable(),
 
         new Paragraph({ spacing: { before: 360, after: 120 }, border: { top: { style: BorderStyle.SINGLE, size: 6, color: "000000" } }, children: [] }),

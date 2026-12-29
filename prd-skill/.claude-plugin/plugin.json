@@ -1,0 +1,18 @@
+{
+  "name": "prd-skill",
+  "version": "2.0.0",
+  "description": "Context-first PRD workflow that maps every surface a change touches, learns from earlier builds, interrogates failure cases and collisions, and outputs a fixed template with estimate, risk table and sign-off.",
+  "author": {
+    "name": "Nicole Weiss"
+  },
+  "homepage": "https://github.com/niclorin-cloud/nicole-weiss-labs/tree/main/prd-skill",
+  "repository": "https://github.com/niclorin-cloud/nicole-weiss-labs",
+  "license": "MIT",
+  "keywords": [
+    "prd",
+    "product-management",
+    "requirements",
+    "planning",
+    "qa"
+  ]
+}
